@@ -16,13 +16,13 @@ LABEL org.opencontainers.image.title="httpd" \
 RUN set -xe -o pipefail; \
     \
     pkg update; \
-    pkg install -U apache${APACHEVER}; \
+    pkg install apache${APACHEVER}; \
     \
     mkdir -p /usr/local/www/html; \
     chmod 555 /usr/local/www/html; \
     \
     if [ -n "${PHPVER}" ]; then \
-        pkg install -U php${PHPVER} mod_php${PHPVER}; \
+        pkg install php${PHPVER} mod_php${PHPVER}; \
         cp -v /usr/local/etc/php.ini-production /usr/local/etc/php.ini; \
         { \
             echo -e '<FilesMatch \.php$>'; \
