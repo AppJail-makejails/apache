@@ -15,6 +15,8 @@ LABEL org.opencontainers.image.title="httpd" \
 
 RUN set -xe -o pipefail; \
     \
+    umask 0022; \
+    \
     pkg update; \
     pkg install apache${APACHEVER}; \
     \

@@ -124,12 +124,12 @@ build:
         APACHEVER: "24"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-24-php84
+    - tag: 15.1-24-php82
       containerfile: Containerfile
       args:
         FREEBSD_RELEASE: "15.1"
         APACHEVER: "24"
-        PHPVER: "84"
+        PHPVER: "82"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
     - tag: 15.1-24-php83
