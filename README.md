@@ -4,7 +4,7 @@ The Apache HTTP Server, colloquially called Apache, is a Web server application 
 
 wikipedia.org/wiki/Apache_HTTP_Server
 
-<img src="https://camo.githubusercontent.com/3d4134d5e716dc34f160a207f32e5a5d8d06a27c9fd4452ff79245910d3b9103/68747470733a2f2f696d6775722e636f6d2f684f4a526877622e706e67" width="30%" height="auto" alt="Apache logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Apache_HTTP_server_logo_%282019-present%29.svg" width="30%" height="auto" alt="Apache logo">
 
 ## How to use this Makejail
 
