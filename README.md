@@ -11,7 +11,7 @@ wikipedia.org/wiki/Apache_HTTP_Server
 ### Create a `Containerfile`in your project
 
 ```dockerfile
-FROM ghcr.io/appjail-makejails/apache:15.1-24
+FROM ghcr.io/appjail-makejails/apache:15.2-24
 COPY ./public-html/ /usr/local/www/apache24/data/
 ```
 
@@ -28,7 +28,7 @@ $ appjail oci run -Pd \
 [00:00:25] [ info  ] [my-running-app] Detached: pid:20568, log:jails/my-running-app/container/2026-07-03.log
 $ appjail jail list -j my-running-app
 STATUS  NAME            ALT_NAME  TYPE   VERSION       PORTS  NETWORK_IP4
-UP      my-running-app  -         thick  15.1-RELEASE  -      10.0.0.9
+UP      my-running-app  -         thick  15.2-RELEASE  -      10.0.0.9
 ```
 
 Visit http://10.0.0.9:8080 and you will see It works!
@@ -43,7 +43,7 @@ $ appjail oci run -Pd \
     -o virtualnet=":<random> default" \
     -o nat \
     -o fstab="$PWD /usr/local/www/apache24/data/ nullfs ro" \
-    ghcr.io/appjail-makejails/apache:15.1-24 my-apache-app
+    ghcr.io/appjail-makejails/apache:15.2-24 my-apache-app
 ```
 
 ### Configuration
@@ -56,14 +56,14 @@ $ appjail oci run \
     -o ephemeral \
     -o virtualnet=":<random> default" \
     -o nat \
-    ghcr.io/appjail-makejails/apache:15.1-24 my-apache-app cat /dev/null
+    ghcr.io/appjail-makejails/apache:15.2-24 my-apache-app cat /dev/null
 $ appjail oci exec my-apache-app cat /usr/local/etc/apache24/httpd.conf > my-httpd.conf
 ```
 
 You can then `COPY` your custom configuration in as `/usr/local/etc/apache24/httpd.conf`:
 
 ```dockerfile
-FROM ghcr.io/appjail-makejails/apache:15.1-24
+FROM ghcr.io/appjail-makejails/apache:15.2-24
 COPY ./my-httpd.conf /usr/local/etc/apache24/httpd.conf
 ```
 
@@ -97,7 +97,7 @@ $ appjail oci run -Pd \
     -o virtualnet=":<random> default" \
     -o nat \
     -o fstab="$PWD/index.php usr/local/www/apache24/data/index.php nullfs ro" \
-    ghcr.io/appjail-makejails/apache:15.1-24-php85 my-php-app
+    ghcr.io/appjail-makejails/apache:15.2-24-php85 my-php-app
 ```
 
 ### Arguments (stage: build)
@@ -116,51 +116,51 @@ $ appjail oci run -Pd \
 ```yaml
 build:
   variants:
-    - tag: 15.1-24
+    - tag: 15.2-24
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         APACHEVER: "24"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-24-php82
+    - tag: 15.2-24-php82
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         APACHEVER: "24"
         PHPVER: "82"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-24-php83
+    - tag: 15.2-24-php83
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         APACHEVER: "24"
         PHPVER: "83"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-24-php84
+    - tag: 15.2-24-php84
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         APACHEVER: "24"
         PHPVER: "84"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-24-php85
+    - tag: 15.2-24-php85
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         APACHEVER: "24"
         PHPVER: "85"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-24-php86
+    - tag: 15.2-24-php86
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         APACHEVER: "24"
         PHPVER: "86"
         NO_PKGCLEAN: "1"
